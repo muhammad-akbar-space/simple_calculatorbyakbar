@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+
+  <!-- Bootstrap CSS Offline -->
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #f5e8d8, #f3d9b1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+    }
+
+    h2 {
+      color: #4b3b2a;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    .calculator {
+      background-color: #fdf6ed;
+      border-radius: 20px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 320px;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      font-size: 2rem;
+      text-align: right;
+      padding: 10px;
+      border: 2px solid #d4b898;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      background-color: #fff9f3;
+      color: #4b3b2a;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      background-color: #e8d3b9;
+      color: #4b3b2a;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #d4b898;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .operator {
+      background-color: #c7a97b;
+      color: white;
+    }
+
+    .equal {
+      grid-row: span 2;
+      background-color: #a67b5b;
+      color: white;
+    }
+
+    @media (max-width: 480px) {
+      .calculator {
+        width: 260px;
+      }
+      .display {
+        height: 50px;
+        font-size: 1.6rem;
+      }
+      button {
+        padding: 12px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Judul di atas kalkulator -->
+  <h2>Ini adalah tampilan kalkulator sederhana buatan saya menggunakan bootstrap-5 & jquery-3
+  </h2>
+
+  <div class="calculator">
+    <input type="text" class="display" value="0" readonly>
+
+    <div class="buttons">
+      <button class="operator">C</button>
+      <button class="operator">÷</button>
+      <button class="operator">×</button>
+      <button class="operator">-</button>
+
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">+</button>
+
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="equal">=</button>
+
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button>0</button>
+      <button>.</button>
+    </div>
+  </div>
+
+  <!-- jQuery Offline -->
+  <script src="jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS Offline -->
+  <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      let display = $('.display');
+      let currentInput = '0';
+
+      $('button').click(function() {
+        let value = $(this).text();
+
+        if (value === 'C') {
+          currentInput = '0';
+        } else if (value === '=') {
+          try {
+            currentInput = eval(currentInput
+              .replace(/÷/g, '/')
+              .replace(/×/g, '*'));
+          } catch {
+            currentInput = 'Error';
+          }
+        } else {
+          if (currentInput === '0' || currentInput === 'Error') currentInput = '';
+          currentInput += value;
+        }
+
+        display.val(currentInput);
+      });
+    });
+  </script>
+
+</body>
+</html>
